@@ -1,0 +1,170 @@
+import SwiftUI
+import UIKit
+
+struct StoryChoice: Decodable, Identifiable {
+    var id: String { text }
+    let text: String
+    let next: String
+    let trust: Int
+}
+struct StoryCondition: Decodable {
+    let threshold: Int
+    let high: String
+    let low: String
+}
+struct StoryNode: Decodable, Identifiable {
+    let id: String
+    let chapter: String
+    let background: String
+    let speaker: String
+    let text: String
+    let next: String?
+    let choices: [StoryChoice]?
+    let conditional: StoryCondition?
+}
+
+@MainActor final class GameModel: ObservableObject {
+    @Published var started = false
+    @Published var confirmRestart = false
+    @Published private(set) var node: StoryNode?
+    @Published private(set) var error: String?
+    private var nodes: [String: StoryNode] = [:]
+    private var trust = 0
+
+    init() {
+        do {
+            guard let url = Bundle.main.url(forResource: "Historia", withExtension: "json") else {
+                throw GameError.missingFile
+            }
+            let decoded = try JSONDecoder().decode([StoryNode].self, from: Data(contentsOf: url))
+            for item in decoded {
+                guard nodes[item.id] == nil else { throw GameError.duplicate(item.id) }
+                nodes[item.id] = item
+            }
+            guard nodes["s1_0"] != nil else { throw GameError.missingStart }
+            restart()
+        } catch { self.error = "Não foi possível carregar a história: \(error.localizedDescription)" }
+    }
+    func restart() { trust = 0; node = nodes["s1_0"] }
+    func choose(_ choice: StoryChoice) { trust += choice.trust; go(choice.next) }
+    func advance() {
+        guard let node else { return }
+        if let condition = node.conditional { go(trust >= condition.threshold ? condition.high : condition.low) }
+        else if let next = node.next { go(next) }
+    }
+    private func go(_ id: String) {
+        guard let next = nodes[id] else { error = "Trecho da história não encontrado: \(id)"; return }
+        node = next
+    }
+    enum GameError: LocalizedError {
+        case missingFile, missingStart, duplicate(String)
+        var errorDescription: String? {
+            switch self {
+            case .missingFile: return "o arquivo Historia.json não está no aplicativo."
+            case .missingStart: return "o começo da história não foi encontrado."
+            case .duplicate(let id): return "o trecho \(id) aparece duas vezes."
+            }
+        }
+    }
+}
+
+struct GameView: View {
+    @StateObject private var game = GameModel()
+    private let ink = Color(red: 0.14, green: 0.18, blue: 0.17)
+    private let paper = Color(red: 0.95, green: 0.92, blue: 0.86)
+    private let accent = Color(red: 0.72, green: 0.39, blue: 0.24)
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                background(geometry: geometry)
+                if let error = game.error {
+                    Text(error).padding().foregroundStyle(.white)
+                } else if !game.started {
+                    cover
+                } else if let node = game.node {
+                    VStack(spacing: 0) {
+                        HStack {
+                            Text(node.chapter.uppercased()).font(.system(.caption, design: .rounded, weight: .bold)).tracking(1.1)
+                            Spacer()
+                            Button("Recomeçar") { game.confirmRestart = true }
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .foregroundStyle(paper).padding(.horizontal, 30).padding(.top, 24)
+                        Spacer(minLength: 15)
+                        scenePlaceholder(node: node)
+                        Spacer(minLength: 15)
+                        dialogue(node: node)
+                    }.padding(.bottom, 24)
+                }
+            }.frame(maxWidth: .infinity, maxHeight: .infinity).ignoresSafeArea(edges: .bottom)
+        }
+        .preferredColorScheme(.dark)
+        .confirmationDialog("Recomeçar a história?", isPresented: $game.confirmRestart, titleVisibility: .visible) {
+            Button("Recomeçar", role: .destructive) { game.restart() }
+            Button("Cancelar", role: .cancel) { }
+        } message: { Text("Suas escolhas desta partida serão apagadas.") }
+    }
+    @ViewBuilder private func background(geometry: GeometryProxy) -> some View {
+        let asset = game.node?.background ?? "garagem"
+        if let uiImage = UIImage(named: asset) {
+            Image(uiImage: uiImage).resizable().scaledToFill().frame(width: geometry.size.width, height: geometry.size.height).clipped()
+                .overlay(Color.black.opacity(0.42))
+        } else {
+            LinearGradient(colors: [ink, Color(red: 0.27, green: 0.29, blue: 0.26), Color(red: 0.38, green: 0.29, blue: 0.23)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        }
+    }
+    private var cover: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            Text("UMA HISTÓRIA SOBRE RECOMEÇOS").font(.caption.weight(.bold)).tracking(2).foregroundStyle(accent)
+            Text("O CARRO QUE\nFALTAVA TERMINAR").font(.system(size: 48, weight: .bold, design: .serif)).fixedSize(horizontal: false, vertical: true).foregroundStyle(paper)
+            Text("Algumas coisas levam tempo para serem consertadas.").font(.title3).foregroundStyle(paper.opacity(0.8))
+            Button { game.started = true } label: { Text("Começar a história").font(.headline).padding(.vertical, 15).padding(.horizontal, 24).background(accent, in: RoundedRectangle(cornerRadius: 12)).foregroundStyle(.white) }
+                .padding(.top, 8)
+        }.frame(maxWidth: 760, alignment: .leading).padding(40)
+    }
+    @ViewBuilder private func scenePlaceholder(node: StoryNode) -> some View {
+        if UIImage(named: node.background) == nil {
+            VStack(spacing: 10) {
+                Image(systemName: node.background == "garagem" ? "wrench.and.screwdriver" : node.background == "oficina" ? "gearshape.2" : "house")
+                    .font(.system(size: 45, weight: .ultraLight))
+                Text("CENÁRIO: \(node.background.uppercased())").font(.caption.weight(.medium)).tracking(1.2)
+                Text("Ilustração será adicionada aqui").font(.caption)
+            }.foregroundStyle(paper.opacity(0.5)).accessibilityLabel("Espaço reservado para ilustração do cenário \(node.background)")
+        }
+        if !node.speaker.contains("MENSAGEM"), node.speaker == "THÉO" || node.speaker == "LÉO" {
+            let character = node.speaker == "THÉO" ? "theo" : "leo"
+            if let portrait = UIImage(named: character) {
+                Image(uiImage: portrait).resizable().scaledToFit().frame(maxHeight: 240)
+                    .accessibilityLabel("Personagem \(node.speaker)")
+            } else {
+                HStack(spacing: 8) {
+                    Image(systemName: "person.crop.rectangle")
+                    Text("ESPAÇO PARA \(node.speaker)")
+                }.font(.caption).foregroundStyle(paper.opacity(0.5))
+            }
+        }
+    }
+    private func dialogue(node: StoryNode) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(node.speaker).font(.caption.weight(.bold)).tracking(1.3).foregroundStyle(accent)
+            ScrollView { Text(node.text).font(.system(size: 22, weight: .regular, design: .serif)).foregroundStyle(ink).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true) }
+                .frame(maxHeight: 130)
+            if let choices = node.choices {
+                ForEach(choices) { choice in
+                    Button { game.choose(choice) } label: {
+                        HStack(alignment: .top) { Text(choice.text).multilineTextAlignment(.leading); Spacer(minLength: 8); Image(systemName: "arrow.right") }
+                            .font(.system(size: 16, weight: .medium)).foregroundStyle(ink).padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color.white.opacity(0.55), in: RoundedRectangle(cornerRadius: 9))
+                    }.buttonStyle(.plain)
+                }
+            } else if node.speaker == "FIM" {
+                Button("Jogar novamente") { game.restart() }.font(.subheadline.weight(.bold)).foregroundStyle(accent)
+            } else {
+                Button { game.advance() } label: {
+                    HStack { Spacer(); Text("Continuar"); Image(systemName: "chevron.right") }.font(.subheadline.weight(.bold)).foregroundStyle(accent).padding(.top, 4)
+                }.accessibilityHint("Avança para o próximo diálogo")
+            }
+        }.padding(24).frame(maxWidth: 1000, alignment: .leading).background(paper, in: RoundedRectangle(cornerRadius: 18)).padding(.horizontal, 28)
+    }
+}
