@@ -1,0 +1,11 @@
+O CARRO QUE FALTAVA TERMINAR — PROTÓTIPO
+
+1. Abra O Carro.xcodeproj no Xcode.
+2. Selecione o esquema OCarro e um simulador de iPad e aperte Run (▶).
+3. Para rodar em um iPad físico, conecte-o ao Mac e selecione seu dispositivo. Se necessário, em Signing & Capabilities, escolha sua equipe Apple e ajuste o Bundle Identifier.
+
+A história está em O Carro/Historia.json. Cada trecho tem um id, capítulo, cenário, personagem, texto e próximo trecho; escolhas mudam a confiança e indicam seus destinos. O nó ending direciona aos dois finais.
+
+IMAGENS: por enquanto o jogo mostra fundos e indicações provisórias. Quando as imagens estiverem prontas, crie um Asset Catalog no Xcode e adicione Image Sets com estes nomes exatos: garagem, casa, oficina, theo, leo. Use imagens de personagens com fundo transparente. O cenário ocupa a tela e o personagem aparece nos diálogos com falas diretas. As imagens ainda não estão incluídas.
+
+O protótipo não salva o progresso após fechar o aplicativo. A duração estimada deve ser medida em teste de uso.
