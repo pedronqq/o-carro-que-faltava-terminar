@@ -6,16 +6,20 @@
  objects = {
  A00000000000000000000001 = {isa = PBXBuildFile; fileRef = B00000000000000000000001; };
  A00000000000000000000002 = {isa = PBXBuildFile; fileRef = B00000000000000000000002; };
+ A00000000000000000000004 = {isa = PBXBuildFile; fileRef = B00000000000000000000005; };
+ A00000000000000000000005 = {isa = PBXBuildFile; fileRef = B00000000000000000000006; };
  A00000000000000000000003 = {isa = PBXBuildFile; fileRef = B00000000000000000000003; };
  B00000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = O_CarroApp.swift; sourceTree = "<group>"; };
  B00000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
  B00000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = text.json; path = Historia.json; sourceTree = "<group>"; };
+ B00000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = image.png; path = theo.png; sourceTree = "<group>"; };
+ B00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = image.png; path = leo.png; sourceTree = "<group>"; };
  B00000000000000000000004 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OCarro.app; sourceTree = BUILT_PRODUCTS_DIR; };
  C00000000000000000000001 = {isa = PBXGroup; children = (C00000000000000000000002,C00000000000000000000003); sourceTree = "<group>"; };
- C00000000000000000000002 = {isa = PBXGroup; children = (B00000000000000000000001,B00000000000000000000002,B00000000000000000000003); path = "O Carro"; sourceTree = "<group>"; };
+ C00000000000000000000002 = {isa = PBXGroup; children = (B00000000000000000000001,B00000000000000000000002,B00000000000000000000003,B00000000000000000000005,B00000000000000000000006); path = "O Carro"; sourceTree = "<group>"; };
  C00000000000000000000003 = {isa = PBXGroup; children = (B00000000000000000000004); name = Products; sourceTree = "<group>"; };
  D00000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001,A00000000000000000000002); runOnlyForDeploymentPostprocessing = 0; };
- D00000000000000000000002 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000003); runOnlyForDeploymentPostprocessing = 0; };
+ D00000000000000000000002 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000003,A00000000000000000000004,A00000000000000000000005); runOnlyForDeploymentPostprocessing = 0; };
  D00000000000000000000003 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
  E00000000000000000000001 = {isa = PBXNativeTarget; buildConfigurationList = F00000000000000000000002; buildPhases = (D00000000000000000000001,D00000000000000000000003,D00000000000000000000002); buildRules = (); dependencies = (); name = OCarro; productName = OCarro; productReference = B00000000000000000000004; productType = "com.apple.product-type.application"; };
  E00000000000000000000002 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; }; buildConfigurationList = F00000000000000000000001; compatibilityVersion = "Xcode 14.0"; developmentRegion = pt_BR; hasScannedForEncodings = 0; knownRegions = (pt_BR,en,Base); mainGroup = C00000000000000000000001; productRefGroup = C00000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (E00000000000000000000001); };
