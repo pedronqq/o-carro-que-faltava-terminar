@@ -83,7 +83,9 @@ struct GameView: View {
                 } else if !game.started {
                     cover
                 } else if let node = game.node {
-                    VStack(spacing: 0) {
+                    ZStack {
+                        characterLayer(node: node, geometry: geometry)
+                        VStack(spacing: 0) {
                         HStack {
                             Text(node.chapter.uppercased()).font(.system(.caption, design: .rounded, weight: .bold)).tracking(1.1)
                             Spacer()
@@ -92,10 +94,9 @@ struct GameView: View {
                         }
                         .foregroundStyle(paper).padding(.horizontal, 30).padding(.top, 24)
                         Spacer(minLength: 15)
-                        scenePlaceholder(node: node)
-                        Spacer(minLength: 15)
                         dialogue(node: node)
-                    }.padding(.bottom, 24)
+                        }.padding(.bottom, 24)
+                    }
                 }
             }.frame(maxWidth: .infinity, maxHeight: .infinity).ignoresSafeArea(edges: .bottom)
         }
@@ -123,26 +124,17 @@ struct GameView: View {
                 .padding(.top, 8)
         }.frame(maxWidth: 760, alignment: .leading).padding(40)
     }
-    @ViewBuilder private func scenePlaceholder(node: StoryNode) -> some View {
-        if UIImage(named: node.background) == nil {
-            VStack(spacing: 10) {
-                Image(systemName: node.background == "garagem" ? "wrench.and.screwdriver" : node.background == "oficina" ? "gearshape.2" : "house")
-                    .font(.system(size: 45, weight: .ultraLight))
-                Text("CENÁRIO: \(node.background.uppercased())").font(.caption.weight(.medium)).tracking(1.2)
-                Text("Ilustração será adicionada aqui").font(.caption)
-            }.foregroundStyle(paper.opacity(0.5)).accessibilityLabel("Espaço reservado para ilustração do cenário \(node.background)")
-        }
-        if !node.speaker.contains("MENSAGEM"), node.speaker == "THÉO" || node.speaker == "LÉO" {
-            let character = node.speaker == "THÉO" ? "theo" : "leo"
-            if let portrait = UIImage(named: character) {
-                Image(uiImage: portrait).resizable().scaledToFit().frame(maxHeight: 240)
-                    .accessibilityLabel("Personagem \(node.speaker)")
-            } else {
-                HStack(spacing: 8) {
-                    Image(systemName: "person.crop.rectangle")
-                    Text("ESPAÇO PARA \(node.speaker)")
-                }.font(.caption).foregroundStyle(paper.opacity(0.5))
-            }
+    @ViewBuilder private func characterLayer(node: StoryNode, geometry: GeometryProxy) -> some View {
+        let character = node.speaker == "THÉO" ? "theo" : node.speaker == "LÉO" ? "leo" : nil
+        if let character, let portrait = UIImage(named: character) {
+            Image(uiImage: portrait)
+                .resizable()
+                .scaledToFill()
+                .frame(width: geometry.size.width * 0.8, height: geometry.size.height * 0.96, alignment: .top)
+                .clipped()
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .allowsHitTesting(false)
+                .accessibilityLabel("Personagem \(node.speaker)")
         }
     }
     private func dialogue(node: StoryNode) -> some View {
