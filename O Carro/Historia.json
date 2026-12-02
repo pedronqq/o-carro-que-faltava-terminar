@@ -53,7 +53,7 @@
     "background": "garagem",
     "speaker": "THÉO · PENSAMENTO",
     "text": "Ele nem perguntou onde eu estava. Antes perguntava.",
-    "next": "b1a0"
+    "next": "msg_inicial"
   },
   {
     "id": "b1a0",
@@ -232,8 +232,8 @@
     "chapter": "Terça-feira · A oficina",
     "background": "oficina",
     "speaker": "THÉO · PENSAMENTO",
-    "text": "Vou ter que arrumar outro jeito com o carro.",
-    "next": "s4_0"
+    "text": "Consegui pagar a inscrição. Mas a peça não vai esperar por mim.",
+    "next": "peca_perdida"
   },
   {
     "id": "b2b0",
@@ -381,7 +381,7 @@
     "background": "oficina",
     "speaker": "THÉO",
     "text": "Posso voltar depois, mas agora preciso ir. Já dei minha palavra.",
-    "next": "b3a1"
+    "next": "trabalho_custo"
   },
   {
     "id": "b3a1",
@@ -445,7 +445,7 @@
     "background": "oficina",
     "speaker": "THÉO · PENSAMENTO",
     "text": "Eu devia ter avisado.",
-    "next": "s6_0"
+    "next": "trabalho_ganho"
   },
   {
     "id": "s6_0",
@@ -580,15 +580,7 @@
     "chapter": "Quinta-feira · Madrugada",
     "background": "garagem",
     "speaker": "THÉO · PENSAMENTO",
-    "text": "Faltam poucos dias para o aniversário. Eu nem consegui terminar a parte mais importante.",
-    "next": "s7_4"
-  },
-  {
-    "id": "s7_4",
-    "chapter": "Quinta-feira · Madrugada",
-    "background": "garagem",
-    "speaker": "CHEFE · MENSAGEM",
-    "text": "Precisamos conversar amanhã sobre seus horários.",
+    "text": "O suporte do motor quebrou. Antes de pensar em dirigir, preciso conseguir outro.",
     "next": "s7_5"
   },
   {
@@ -657,14 +649,14 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Parece que você está precisando dormir.",
-    "next": "b5b2"
+    "next": "segredo_ganho"
   },
   {
     "id": "b5b2",
     "chapter": "Quinta-feira · Madrugada",
     "background": "garagem",
     "speaker": "THÉO · PENSAMENTO",
-    "text": "Eu podia ter contado. Mas, se não ficar pronto, pelo menos ele não vai esperar.",
+    "text": "Ele percebeu que escondi alguma coisa. Mesmo assim, não consigo contar.",
     "next": "s8_0"
   },
   {
@@ -681,14 +673,14 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Não entendo nada de motor. Mas acho que primeiro você devia dormir.",
-    "next": "b5c2"
+    "next": "verdade_custo"
   },
   {
     "id": "b5c2",
     "chapter": "Quinta-feira · Madrugada",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Essa parte eu consigo tentar.",
+    "text": "Eu também queria. Só não sabia como começar.",
     "next": "s8_0",
     "expression": "sorriso"
   },
@@ -809,7 +801,7 @@
     "chapter": "Final · Uma volta no quarteirão",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Liga. Mas ainda preciso conferir algumas coisas antes de colocar ele na rua.",
+    "text": "O motor chegou a funcionar, mas quebrei um suporte depois. Ainda preciso consertar e conferir a segurança.",
     "next": "good2"
   },
   {
@@ -894,7 +886,7 @@
     "chapter": "Final · Uma volta no quarteirão",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Não vou pedir pra você esquecer. Mas queria tentar estar mais presente. Um dia de cada vez.",
+    "text": "Tenho medo de prometer e falhar de novo. Mas quero aprender a estar aqui, mesmo quando não sei consertar as coisas.",
     "next": "good12"
   },
   {
@@ -902,7 +894,7 @@
     "chapter": "Final · Uma volta no quarteirão",
     "background": "garagem",
     "speaker": "LÉO",
-    "text": "Então começa hoje. Depois que você conferir se ele está seguro... pode me ensinar a dirigir?",
+    "text": "Então começa ficando um pouco. Quando estiver seguro... você me ensina a dirigir?",
     "next": "good13",
     "expression": "sorriso"
   },
@@ -911,7 +903,7 @@
     "chapter": "Final · Uma volta no quarteirão",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Posso. E, se você quiser, a gente termina de cuidar dele junto.",
+    "text": "Ensino. E, se quiser, a gente descobre junto o que falta fazer.",
     "next": "good14",
     "expression": "sorriso"
   },
@@ -920,7 +912,7 @@
     "chapter": "Final · Uma volta no quarteirão",
     "background": "garagem",
     "speaker": "LÉO",
-    "text": "Quero ver se você consegue mesmo terminar.",
+    "text": "Tá. Mas hoje eu escolho a música.",
     "next": "good15",
     "expression": "sorriso"
   },
@@ -929,7 +921,7 @@
     "chapter": "Final · Uma volta no quarteirão",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Justo.",
+    "text": "Fechado. Só não reclama se eu não conhecer nenhuma.",
     "next": "good16",
     "expression": "sorriso"
   },
@@ -938,7 +930,7 @@
     "chapter": "Final · Uma volta no quarteirão",
     "background": "garagem",
     "speaker": "NARRAÇÃO",
-    "text": "Os dois ficam dentro do carro parado, olhando para a rua. A porta da garagem permanece aberta.",
+    "text": "Léo procura uma música no celular. Théo se senta ao lado dele. O carro permanece parado, e a porta da garagem fica aberta.",
     "next": "good17"
   },
   {
@@ -963,7 +955,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Eu queria que fosse uma surpresa. Você gostou?",
+    "text": "Eu queria que isso fosse um presente. Não sabia como te mostrar sem parecer outra promessa.",
     "next": "distant2"
   },
   {
@@ -971,7 +963,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "LÉO",
-    "text": "Eu acho legal. De verdade. Mas você passou a semana aqui, e eu fiquei esperando por coisas que você tinha falado que ia fazer.",
+    "text": "Eu vejo que você tentou. Mas, às vezes, quando eu precisava de você, parecia que o carro vinha primeiro.",
     "next": "distant3",
     "expression": "triste"
   },
@@ -980,7 +972,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Eu achei que, quando você visse o carro, ia entender.",
+    "text": "Eu achei que terminar alguma coisa ia provar que eu podia ser diferente. Não pensei no que você precisava enquanto isso.",
     "next": "distant4",
     "expression": "triste"
   },
@@ -989,7 +981,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "LÉO",
-    "text": "Eu entendo que você tentou. Só não sei o que fazer com isso agora.",
+    "text": "Eu queria que você tivesse perguntado. Ainda não sei como confiar que vai ser diferente.",
     "next": "distant5",
     "expression": "triste"
   },
@@ -998,7 +990,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Tudo bem. Você não precisa saber agora.",
+    "text": "Eu entendo. Não vou te pedir uma resposta hoje.",
     "next": "distant6"
   },
   {
@@ -1031,7 +1023,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Léo... eu vou continuar aqui. Não só com o carro.",
+    "text": "Eu queria poder voltar atrás. Como não posso, vou tentar prestar atenção no que você precisa agora.",
     "next": "distant10"
   },
   {
@@ -1039,7 +1031,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "LÉO",
-    "text": "Eu espero que sim, pai.",
+    "text": "Eu preciso de tempo, pai.",
     "next": "distant11",
     "expression": "triste"
   },
@@ -1072,7 +1064,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "THÉO · MENSAGEM",
-    "text": "Obrigado por me avisar.",
+    "text": "Obrigado por me avisar. Anotei. Se eu não puder, te aviso antes.",
     "next": "distant15"
   },
   {
@@ -1080,7 +1072,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "FIM",
-    "text": "Recomeçar também pode significar aceitar que o outro ainda precisa de tempo.",
+    "text": "A mensagem fica na tela. Do outro lado da porta, ainda há espaço para uma resposta.",
     "next": null
   },
   {
@@ -1089,7 +1081,7 @@
     "background": "oficina",
     "speaker": "NARRAÇÃO",
     "text": "Théo compra a peça. Na manhã seguinte, o prazo da inscrição termina sem que ele consiga o dinheiro.",
-    "next": "b2b4"
+    "next": "peca_resultado"
   },
   {
     "id": "b2b4",
@@ -1124,5 +1116,69 @@
     "text": "Boa sorte no treino.",
     "next": "s7_0",
     "expression": "sorriso"
+  },
+  {
+    "id": "msg_inicial",
+    "chapter": "Segunda-feira · A garagem",
+    "background": "garagem",
+    "speaker": "THÉO · MENSAGEM",
+    "text": "Quer que eu te busque depois do treino?",
+    "next": "b1a0"
+  },
+  {
+    "id": "peca_perdida",
+    "chapter": "Terça-feira · A oficina",
+    "background": "oficina",
+    "speaker": "VENDEDOR · MENSAGEM",
+    "text": "Desculpa, Théo. Vendi a peça para outra pessoa. Posso procurar outra, mas não prometo para essa semana.",
+    "next": "s4_0"
+  },
+  {
+    "id": "peca_resultado",
+    "chapter": "Terça-feira · A oficina",
+    "background": "oficina",
+    "speaker": "NARRAÇÃO",
+    "text": "Com a peça comprada, Théo consegue fazer o motor funcionar por alguns instantes. Ainda há outros reparos a fazer.",
+    "next": "b2b4"
+  },
+  {
+    "id": "trabalho_custo",
+    "chapter": "Quarta-feira · A oficina",
+    "background": "oficina",
+    "speaker": "CHEFE",
+    "text": "Eu cubro você hoje. Mas perdi a confiança de que posso contar com você no fechamento. Amanhã vamos rever seus horários.",
+    "next": "b3a1"
+  },
+  {
+    "id": "trabalho_ganho",
+    "chapter": "Quarta-feira · A oficina",
+    "background": "oficina",
+    "speaker": "NARRAÇÃO",
+    "text": "O motor finalmente pega. O chefe agradece: com o carro pronto, Théo mantém seus horários na oficina.",
+    "next": "s6_0"
+  },
+  {
+    "id": "verdade_custo",
+    "chapter": "Quinta-feira · Madrugada",
+    "background": "garagem",
+    "speaker": "LÉO",
+    "text": "Eu queria que você tivesse me perguntado antes. Eu teria gostado de passar esse tempo com você, mesmo sem presente.",
+    "next": "b5c2"
+  },
+  {
+    "id": "segredo_ganho",
+    "chapter": "Quinta-feira · Madrugada",
+    "background": "garagem",
+    "speaker": "THÉO · PENSAMENTO",
+    "text": "Ainda posso preparar a surpresa. Por algumas horas, imagino a cara dele quando vir o carro.",
+    "next": "segredo_custo"
+  },
+  {
+    "id": "segredo_custo",
+    "chapter": "Quinta-feira · Madrugada",
+    "background": "garagem",
+    "speaker": "LÉO",
+    "text": "Você diz que está tudo bem, mas mal olha pra mim quando responde.",
+    "next": "b5b2"
   }
 ]
