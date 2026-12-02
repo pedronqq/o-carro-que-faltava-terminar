@@ -165,7 +165,8 @@
     "background": "casa",
     "speaker": "THÉO",
     "text": "É mesmo?",
-    "next": "s2_4"
+    "next": "s2_4",
+    "expression": "surpreso"
   },
   {
     "id": "s2_4",
@@ -381,7 +382,8 @@
     "background": "casa",
     "speaker": "LÉO",
     "text": "Você consegue mesmo?",
-    "next": "s4_4"
+    "next": "s4_4",
+    "expression": "surpreso"
   },
   {
     "id": "s4_4",
@@ -589,7 +591,8 @@
     "background": "casa",
     "speaker": "THÉO",
     "text": "Desculpa, cara. Deu um problema no trabalho, o carro do cliente não ligava e eu...",
-    "next": "s6_2"
+    "next": "s6_2",
+    "expression": "triste"
   },
   {
     "id": "s6_2",
@@ -605,7 +608,8 @@
     "background": "casa",
     "speaker": "THÉO",
     "text": "Eu falei que ia te levar pro treino.",
-    "next": "s6_4"
+    "next": "s6_4",
+    "expression": "triste"
   },
   {
     "id": "s6_4",
@@ -621,7 +625,8 @@
     "background": "casa",
     "speaker": "THÉO",
     "text": "Eu queria ter ido.",
-    "next": "s6_6"
+    "next": "s6_6",
+    "expression": "triste"
   },
   {
     "id": "s6_6",
@@ -669,7 +674,8 @@
     "background": "casa",
     "speaker": "LÉO",
     "text": "Eu não estou chateado só por hoje.",
-    "next": "b4a1"
+    "next": "b4a1",
+    "expression": "triste"
   },
   {
     "id": "b4a1",
@@ -677,7 +683,8 @@
     "background": "casa",
     "speaker": "THÉO",
     "text": "Eu sei. Ou estou começando a entender.",
-    "next": "b4a2"
+    "next": "b4a2",
+    "expression": "triste"
   },
   {
     "id": "b4a2",
@@ -685,7 +692,8 @@
     "background": "casa",
     "speaker": "LÉO",
     "text": "Eu esperei porque você falou que vinha. Da próxima vez, não fala se não tiver certeza.",
-    "next": "b4a3"
+    "next": "b4a3",
+    "expression": "triste"
   },
   {
     "id": "b4a3",
@@ -693,7 +701,8 @@
     "background": "casa",
     "speaker": "THÉO",
     "text": "Tá bom.",
-    "next": "s7_0"
+    "next": "s7_0",
+    "expression": "triste"
   },
   {
     "id": "b4b0",
@@ -717,7 +726,8 @@
     "background": "casa",
     "speaker": "LÉO",
     "text": "Porque eu não pedi uma explicação. Eu só precisava saber se você vinha.",
-    "next": "s7_0"
+    "next": "s7_0",
+    "expression": "triste"
   },
   {
     "id": "b4c0",
@@ -725,7 +735,8 @@
     "background": "casa",
     "speaker": "LÉO",
     "text": "Eu não quero conversar agora.",
-    "next": "b4c1"
+    "next": "b4c1",
+    "expression": "triste"
   },
   {
     "id": "b4c1",
@@ -741,7 +752,8 @@
     "background": "casa",
     "speaker": "LÉO",
     "text": "Eu fiquei esperando, pai. Podia ter ido de outro jeito antes.",
-    "next": "b4c3"
+    "next": "b4c3",
+    "expression": "triste"
   },
   {
     "id": "b4c3",
@@ -749,7 +761,8 @@
     "background": "casa",
     "speaker": "THÉO",
     "text": "Você tem razão.",
-    "next": "s7_0"
+    "next": "s7_0",
+    "expression": "triste"
   },
   {
     "id": "s7_0",
@@ -773,7 +786,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Não. Não, não, não...",
-    "next": "s7_3"
+    "next": "s7_3",
+    "expression": "surpreso"
   },
   {
     "id": "s7_3",
@@ -821,7 +835,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Você está mexendo nele de novo?",
-    "next": "c5"
+    "next": "c5",
+    "expression": "surpreso"
   },
   {
     "id": "c5",
@@ -861,7 +876,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Pra mim?",
-    "next": "b5a2"
+    "next": "b5a2",
+    "expression": "surpreso"
   },
   {
     "id": "b5a2",
@@ -869,7 +885,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "É. Mas quebrei uma peça e agora não sei se vai ficar pronto.",
-    "next": "b5a3"
+    "next": "b5a3",
+    "expression": "triste"
   },
   {
     "id": "b5a3",
@@ -877,7 +894,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Você estava aqui todas essas noites por causa disso? Eu não sabia.",
-    "next": "s8_0"
+    "next": "s8_0",
+    "expression": "surpreso"
   },
   {
     "id": "b5b0",
@@ -925,7 +943,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Essa parte eu consigo tentar.",
-    "next": "s8_0"
+    "next": "s8_0",
+    "expression": "sorriso"
   },
   {
     "id": "s8_0",
@@ -1037,7 +1056,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Feliz aniversário, filho.",
-    "next": "s9_1"
+    "next": "s9_1",
+    "expression": "sorriso"
   },
   {
     "id": "s9_1",
@@ -1061,7 +1081,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Mas acho que também fiz isso porque era mais fácil consertar alguma coisa do que conversar com você.",
-    "next": "s9_4"
+    "next": "s9_4",
+    "expression": "triste"
   },
   {
     "id": "s9_4",
@@ -1069,7 +1090,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Eu achei que você só não quisesse mais passar tempo comigo.",
-    "next": "s9_5"
+    "next": "s9_5",
+    "expression": "triste"
   },
   {
     "id": "s9_5",
@@ -1077,7 +1099,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Eu sinto muito por ter feito você se sentir assim.",
-    "next": "ending"
+    "next": "ending",
+    "expression": "triste"
   },
   {
     "id": "ending",
@@ -1121,7 +1144,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Pode.",
-    "next": "good4"
+    "next": "good4",
+    "expression": "sorriso"
   },
   {
     "id": "good4",
@@ -1137,7 +1161,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Esse é você?",
-    "next": "good6"
+    "next": "good6",
+    "expression": "surpreso"
   },
   {
     "id": "good6",
@@ -1145,7 +1170,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Sou. Eu vivia entrando aqui e fazendo perguntas pro meu avô.",
-    "next": "good7"
+    "next": "good7",
+    "expression": "sorriso"
   },
   {
     "id": "good7",
@@ -1153,7 +1179,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Você respondia às minhas quando eu era criança. Algumas você dizia que eu ia entender quando crescesse.",
-    "next": "good8"
+    "next": "good8",
+    "expression": "sorriso"
   },
   {
     "id": "good8",
@@ -1169,7 +1196,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Eu sei que o carro não resolve o que aconteceu. Nem essa semana, nem as outras vezes.",
-    "next": "good10"
+    "next": "good10",
+    "expression": "triste"
   },
   {
     "id": "good10",
@@ -1193,7 +1221,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Então começa hoje. Depois que você conferir se ele está seguro... pode me ensinar a dirigir?",
-    "next": "good13"
+    "next": "good13",
+    "expression": "sorriso"
   },
   {
     "id": "good13",
@@ -1201,7 +1230,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Posso. E, se você quiser, a gente termina de cuidar dele junto.",
-    "next": "good14"
+    "next": "good14",
+    "expression": "sorriso"
   },
   {
     "id": "good14",
@@ -1209,7 +1239,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Quero ver se você consegue mesmo terminar.",
-    "next": "good15"
+    "next": "good15",
+    "expression": "sorriso"
   },
   {
     "id": "good15",
@@ -1217,7 +1248,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Justo.",
-    "next": "good16"
+    "next": "good16",
+    "expression": "sorriso"
   },
   {
     "id": "good16",
@@ -1241,7 +1273,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Eu não sabia que você estava fazendo isso.",
-    "next": "distant1"
+    "next": "distant1",
+    "expression": "surpreso"
   },
   {
     "id": "distant1",
@@ -1257,7 +1290,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Eu acho legal. De verdade. Mas você passou a semana aqui, e eu fiquei esperando por coisas que você tinha falado que ia fazer.",
-    "next": "distant3"
+    "next": "distant3",
+    "expression": "triste"
   },
   {
     "id": "distant3",
@@ -1265,7 +1299,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Eu achei que, quando você visse o carro, ia entender.",
-    "next": "distant4"
+    "next": "distant4",
+    "expression": "triste"
   },
   {
     "id": "distant4",
@@ -1273,7 +1308,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Eu entendo que você tentou. Só não sei o que fazer com isso agora.",
-    "next": "distant5"
+    "next": "distant5",
+    "expression": "triste"
   },
   {
     "id": "distant5",
@@ -1297,7 +1333,8 @@
     "background": "garagem",
     "speaker": "THÉO",
     "text": "Não. Ainda falta bastante.",
-    "next": "distant8"
+    "next": "distant8",
+    "expression": "triste"
   },
   {
     "id": "distant8",
@@ -1321,7 +1358,8 @@
     "background": "garagem",
     "speaker": "LÉO",
     "text": "Eu espero que sim, pai.",
-    "next": "distant11"
+    "next": "distant11",
+    "expression": "triste"
   },
   {
     "id": "distant11",

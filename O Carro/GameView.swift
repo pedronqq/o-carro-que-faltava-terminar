@@ -17,6 +17,7 @@ struct StoryNode: Decodable, Identifiable {
     let chapter: String
     let background: String
     let speaker: String
+    let expression: String?
     let text: String
     let next: String?
     let choices: [StoryChoice]?
@@ -126,7 +127,8 @@ struct GameView: View {
     }
     @ViewBuilder private func characterLayer(node: StoryNode, geometry: GeometryProxy) -> some View {
         let character = node.speaker == "THÉO" ? "theo" : node.speaker == "LÉO" ? "leo" : nil
-        if let character, let portrait = UIImage(named: character) {
+        let portraitName = character.map { name in node.expression.map { "\(name)_\($0)" } ?? name }
+        if let character, let portraitName, let portrait = UIImage(named: portraitName) ?? UIImage(named: character) {
             Image(uiImage: portrait)
                 .resizable()
                 .scaledToFill()
