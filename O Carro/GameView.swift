@@ -85,7 +85,7 @@ struct GameView: View {
                 if let error = game.error {
                     Text(error).padding().foregroundStyle(.white)
                 } else if !game.started {
-                    cover
+                    cover(geometry: geometry)
                 } else if let node = game.node {
                     ZStack {
                         characterLayer(node: node, geometry: geometry)
@@ -112,25 +112,55 @@ struct GameView: View {
         } message: { Text("Suas escolhas desta partida serão apagadas.") }
     }
     @ViewBuilder private func background(geometry: GeometryProxy) -> some View {
-        let asset = game.node?.background ?? "garagem"
+        let asset = game.started ? (game.node?.background ?? "garagem") : "menu"
         if let uiImage = UIImage(named: asset) {
             Image(uiImage: uiImage).resizable().scaledToFill().frame(width: geometry.size.width, height: geometry.size.height).clipped()
-                .overlay(Color.black.opacity(0.42))
+                .overlay(Color.black.opacity(game.started ? 0.25 : 0.06))
         } else {
             LinearGradient(colors: [ink, Color(red: 0.27, green: 0.29, blue: 0.26), Color(red: 0.38, green: 0.29, blue: 0.23)], startPoint: .topLeading, endPoint: .bottomTrailing)
         }
     }
-    private var cover: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            Text("UMA HISTÓRIA SOBRE RECOMEÇOS").font(.caption.weight(.bold)).tracking(2).foregroundStyle(accent)
-            Text("O CARRO QUE\nFALTAVA TERMINAR").font(.system(size: 48, weight: .bold, design: .serif)).fixedSize(horizontal: false, vertical: true).foregroundStyle(paper)
-            Text("Algumas coisas levam tempo para serem consertadas.").font(.title3).foregroundStyle(paper.opacity(0.8))
-            Button { game.started = true } label: { Text("Começar a história").font(.headline).padding(.vertical, 15).padding(.horizontal, 24).background(accent, in: RoundedRectangle(cornerRadius: 12)).foregroundStyle(.white) }
-                .padding(.top, 8)
-        }.frame(maxWidth: 760, alignment: .leading).padding(40)
+    private func cover(geometry: GeometryProxy) -> some View {
+        let panelWidth = min(geometry.size.width * 0.43, 540)
+        let titleSize = min(max(geometry.size.width * 0.038, 30), 54)
+        return HStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("UMA HISTÓRIA SOBRE RECOMEÇOS")
+                    .font(.system(size: 11, weight: .bold, design: .rounded))
+                    .tracking(2).foregroundStyle(Color(red: 0.91, green: 0.66, blue: 0.42))
+                    .fixedSize(horizontal: false, vertical: true)
+                Rectangle().fill(Color(red: 0.91, green: 0.66, blue: 0.42))
+                    .frame(width: 42, height: 2).padding(.top, 16).padding(.bottom, 20)
+                Text("O CARRO QUE\nFALTAVA\nTERMINAR")
+                    .font(.system(size: titleSize, weight: .bold, design: .serif))
+                    .tracking(-0.5).lineSpacing(2)
+                    .foregroundStyle(paper).fixedSize(horizontal: false, vertical: true)
+                    .minimumScaleFactor(0.75)
+                Text("Algumas coisas levam tempo\npara serem consertadas.")
+                    .font(.system(size: 16, weight: .regular, design: .serif))
+                    .italic().lineSpacing(4).foregroundStyle(paper.opacity(0.78))
+                    .padding(.top, 18).fixedSize(horizontal: false, vertical: true)
+                Button { game.started = true } label: {
+                    HStack(spacing: 16) {
+                        Text("Começar a história")
+                        Image(systemName: "arrow.right")
+                    }
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(ink)
+                    .padding(.vertical, 15).padding(.horizontal, 20)
+                    .background(Color(red: 0.94, green: 0.72, blue: 0.49), in: RoundedRectangle(cornerRadius: 8))
+                }
+                .buttonStyle(.plain).padding(.top, 26)
+            }
+            .padding(.leading, max(30, geometry.size.width * 0.045))
+            .padding(.trailing, 12)
+            .frame(width: panelWidth, alignment: .leading)
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
     @ViewBuilder private func characterLayer(node: StoryNode, geometry: GeometryProxy) -> some View {
-        let character = node.speaker == "THÉO" ? "theo" : node.speaker == "LÉO" ? "leo" : nil
+        let character = node.speaker == "THÉO" ? "theo" : node.speaker == "LÉO" ? "leo" : node.speaker == "CHEFE" ? "chefe" : nil
         let portraitName = character.map { name in node.expression.map { "\(name)_\($0)" } ?? name }
         if let character, let portraitName, let portrait = UIImage(named: portraitName) ?? UIImage(named: character) {
             Image(uiImage: portrait)
