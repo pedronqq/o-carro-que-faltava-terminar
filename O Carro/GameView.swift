@@ -71,6 +71,9 @@ struct StoryNode: Decodable, Identifiable {
 
 struct GameView: View {
     @StateObject private var game = GameModel()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var visibleText = ""
+    @State private var isTyping = false
     private let ink = Color(red: 0.14, green: 0.18, blue: 0.17)
     private let paper = Color(red: 0.95, green: 0.92, blue: 0.86)
     private let accent = Color(red: 0.72, green: 0.39, blue: 0.24)
@@ -96,6 +99,7 @@ struct GameView: View {
                         .foregroundStyle(paper).padding(.horizontal, 30).padding(.top, 24)
                         Spacer(minLength: 15)
                         dialogue(node: node)
+                            .task(id: node.id) { await typeText(for: node) }
                         }.padding(.bottom, 24)
                     }
                 }
@@ -142,9 +146,18 @@ struct GameView: View {
     private func dialogue(node: StoryNode) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(node.speaker).font(.caption.weight(.bold)).tracking(1.3).foregroundStyle(accent)
-            ScrollView { Text(node.text).font(.system(size: 22, weight: .regular, design: .serif)).foregroundStyle(ink).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true) }
+            ScrollView {
+                Text(visibleText).font(.system(size: 22, weight: .regular, design: .serif)).foregroundStyle(ink)
+                    .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                    .contentShape(Rectangle()).onTapGesture { revealText(node) }
+                    .accessibilityLabel(node.text)
+            }
                 .frame(maxHeight: 130)
-            if let choices = node.choices {
+            if isTyping {
+                Button("Mostrar texto") { revealText(node) }
+                    .font(.subheadline.weight(.bold)).foregroundStyle(accent)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            } else if let choices = node.choices {
                 ForEach(choices) { choice in
                     Button { game.choose(choice) } label: {
                         HStack(alignment: .top) { Text(choice.text).multilineTextAlignment(.leading); Spacer(minLength: 8); Image(systemName: "arrow.right") }
@@ -161,4 +174,26 @@ struct GameView: View {
             }
         }.padding(24).frame(maxWidth: 1000, alignment: .leading).background(paper, in: RoundedRectangle(cornerRadius: 18)).padding(.horizontal, 28)
     }
+    @MainActor private func typeText(for node: StoryNode) async {
+        visibleText = ""
+        if reduceMotion || UIAccessibility.isVoiceOverRunning {
+            visibleText = node.text
+            isTyping = false
+            return
+        }
+        isTyping = true
+        for character in node.text {
+            guard !Task.isCancelled, isTyping else { return }
+            visibleText.append(character)
+            do { try await Task.sleep(nanoseconds: 25_000_000) }
+            catch { return }
+        }
+        if !Task.isCancelled { isTyping = false }
+    }
+
+    @MainActor private func revealText(_ node: StoryNode) {
+        visibleText = node.text
+        isTyping = false
+    }
+
 }
