@@ -53,31 +53,7 @@
     "background": "garagem",
     "speaker": "THÉO · PENSAMENTO",
     "text": "Ele nem perguntou onde eu estava. Antes perguntava.",
-    "next": "c1"
-  },
-  {
-    "id": "c1",
-    "chapter": "Segunda-feira · A garagem",
-    "background": "garagem",
-    "speaker": "ESCOLHA",
-    "text": "O que Théo responde?",
-    "choices": [
-      {
-        "text": "Quer que eu te busque depois do treino?",
-        "next": "b1a0",
-        "trust": 1
-      },
-      {
-        "text": "Tá. Não volta muito tarde.",
-        "next": "b1b0",
-        "trust": 0
-      },
-      {
-        "text": "Não responder.",
-        "next": "b1c0",
-        "trust": -1
-      }
-    ]
+    "next": "b1a0"
   },
   {
     "id": "b1a0",
@@ -93,46 +69,6 @@
     "background": "garagem",
     "speaker": "THÉO · PENSAMENTO",
     "text": "Ele já tinha se organizado. Pelo menos perguntei.",
-    "next": "s2_0"
-  },
-  {
-    "id": "b1b0",
-    "chapter": "Segunda-feira · A garagem",
-    "background": "garagem",
-    "speaker": "LÉO · MENSAGEM",
-    "text": "Tá bom.",
-    "next": "b1b1"
-  },
-  {
-    "id": "b1b1",
-    "chapter": "Segunda-feira · A garagem",
-    "background": "garagem",
-    "speaker": "THÉO · PENSAMENTO",
-    "text": "Nem lembro quando nossas conversas ficaram tão curtas.",
-    "next": "s2_0"
-  },
-  {
-    "id": "b1c0",
-    "chapter": "Segunda-feira · A garagem",
-    "background": "garagem",
-    "speaker": "NARRAÇÃO",
-    "text": "Théo coloca o celular na bancada. Logo ele vibra novamente.",
-    "next": "b1c1"
-  },
-  {
-    "id": "b1c1",
-    "chapter": "Segunda-feira · A garagem",
-    "background": "garagem",
-    "speaker": "LÉO · MENSAGEM",
-    "text": "Só estava avisando.",
-    "next": "b1c2"
-  },
-  {
-    "id": "b1c2",
-    "chapter": "Segunda-feira · A garagem",
-    "background": "garagem",
-    "speaker": "THÉO · PENSAMENTO",
-    "text": "Eu podia ter respondido. Agora parece que eu nem vi.",
     "next": "s2_0"
   },
   {
@@ -264,19 +200,14 @@
     "text": "O que fazer com o dinheiro?",
     "choices": [
       {
-        "text": "Separar o dinheiro da inscrição e avisar Léo.",
+        "text": "Pagar a inscrição de Léo e procurar outra forma de conseguir a peça.",
         "next": "b2a0",
         "trust": 1
       },
       {
-        "text": "Comprar a peça e dizer que vai resolver depois.",
+        "text": "Comprar a peça e adiar a resposta sobre a inscrição.",
         "next": "b2b0",
-        "trust": -1
-      },
-      {
-        "text": "Contar que está apertado e buscar uma solução juntos.",
-        "next": "b2c0",
-        "trust": 1
+        "trust": 0
       }
     ]
   },
@@ -309,7 +240,7 @@
     "chapter": "Terça-feira · A oficina",
     "background": "oficina",
     "speaker": "THÉO · MENSAGEM",
-    "text": "Vou resolver isso pra você.",
+    "text": "Estou vendo isso. Te aviso.",
     "next": "b2b1"
   },
   {
@@ -317,7 +248,7 @@
     "chapter": "Terça-feira · A oficina",
     "background": "oficina",
     "speaker": "LÉO · MENSAGEM",
-    "text": "Mas precisa ser até amanhã.",
+    "text": "O prazo é amanhã. Preciso saber hoje, pai.",
     "next": "b2b2"
   },
   {
@@ -325,32 +256,8 @@
     "chapter": "Terça-feira · A oficina",
     "background": "oficina",
     "speaker": "THÉO · PENSAMENTO",
-    "text": "Ainda não sei de onde vou tirar. Mas alguma coisa eu faço.",
-    "next": "s4_0"
-  },
-  {
-    "id": "b2c0",
-    "chapter": "Terça-feira · A oficina",
-    "background": "oficina",
-    "speaker": "THÉO · MENSAGEM",
-    "text": "Estou apertado essa semana e ainda não sei se consigo o valor todo. Posso ver quanto falta com você hoje?",
-    "next": "b2c1"
-  },
-  {
-    "id": "b2c1",
-    "chapter": "Terça-feira · A oficina",
-    "background": "oficina",
-    "speaker": "LÉO · MENSAGEM",
-    "text": "Posso perguntar se eles aceitam uma parte agora e o resto depois.",
-    "next": "b2c2"
-  },
-  {
-    "id": "b2c2",
-    "chapter": "Terça-feira · A oficina",
-    "background": "oficina",
-    "speaker": "THÉO",
-    "text": "Tá bom. Me fala quando souber.",
-    "next": "s4_0"
+    "text": "Se eu comprar a peça agora, não vou ter o dinheiro da inscrição.",
+    "next": "b2b3"
   },
   {
     "id": "s4_0",
@@ -457,19 +364,14 @@
     "text": "Como Théo reage?",
     "choices": [
       {
-        "text": "Falar com o chefe e sair para levar Léo.",
+        "text": "Sair da oficina e cumprir a promessa de levar Léo.",
         "next": "b3a0",
         "trust": 1
       },
       {
-        "text": "Avisar Léo imediatamente que está preso na oficina.",
-        "next": "b3b0",
-        "trust": 1
-      },
-      {
-        "text": "Continuar trabalhando sem mandar mensagem.",
+        "text": "Ficar na oficina e não avisar Léo.",
         "next": "b3c0",
-        "trust": -1
+        "trust": 0
       }
     ]
   },
@@ -486,56 +388,24 @@
     "chapter": "Quarta-feira · A oficina",
     "background": "oficina",
     "speaker": "NARRAÇÃO",
-    "text": "Théo sai, mas a chuva aperta e um ônibus bloqueia a rua. Às 18h15, chega uma mensagem.",
+    "text": "Théo entrega o serviço ao chefe e sai. Ele chega à casa antes das seis; Léo espera na porta com a mochila.",
     "next": "b3a2"
   },
   {
     "id": "b3a2",
     "chapter": "Quarta-feira · A oficina",
     "background": "oficina",
-    "speaker": "LÉO · MENSAGEM",
-    "text": "Já estou indo de carro com o Caio. Cheguei atrasado.",
+    "speaker": "LÉO",
+    "text": "Achei que você não vinha.",
     "next": "b3a3"
   },
   {
     "id": "b3a3",
     "chapter": "Quarta-feira · A oficina",
     "background": "oficina",
-    "speaker": "THÉO · PENSAMENTO",
-    "text": "Eu saí. Mas saí tarde demais.",
-    "next": "s6_0"
-  },
-  {
-    "id": "b3b0",
-    "chapter": "Quarta-feira · A oficina",
-    "background": "oficina",
-    "speaker": "THÉO · MENSAGEM",
-    "text": "Deu problema aqui na oficina. Não vou conseguir chegar a tempo. Desculpa por avisar em cima da hora.",
-    "next": "b3b1"
-  },
-  {
-    "id": "b3b1",
-    "chapter": "Quarta-feira · A oficina",
-    "background": "oficina",
-    "speaker": "LÉO · MENSAGEM",
-    "text": "Vou ver se consigo ir com o Caio.",
-    "next": "b3b2"
-  },
-  {
-    "id": "b3b2",
-    "chapter": "Quarta-feira · A oficina",
-    "background": "oficina",
-    "speaker": "LÉO · MENSAGEM",
-    "text": "Consegui. Já estou indo.",
-    "next": "b3b3"
-  },
-  {
-    "id": "b3b3",
-    "chapter": "Quarta-feira · A oficina",
-    "background": "oficina",
-    "speaker": "THÉO · PENSAMENTO",
-    "text": "Eu avisei, mas tinha prometido que estaria lá.",
-    "next": "s6_0"
+    "speaker": "THÉO",
+    "text": "Eu falei que vinha. Vamos?",
+    "next": "b3a4"
   },
   {
     "id": "b3c0",
@@ -642,31 +512,7 @@
     "background": "casa",
     "speaker": "NARRAÇÃO",
     "text": "Léo se levanta para ir ao quarto.",
-    "next": "c4"
-  },
-  {
-    "id": "c4",
-    "chapter": "Quarta-feira · Chegou tarde de novo",
-    "background": "casa",
-    "speaker": "ESCOLHA",
-    "text": "O que Théo diz?",
-    "choices": [
-      {
-        "text": "Você tem razão de estar chateado. Eu falhei hoje.",
-        "next": "b4a0",
-        "trust": 1
-      },
-      {
-        "text": "Eu estava trabalhando. Não fiz isso porque quis.",
-        "next": "b4b0",
-        "trust": -1
-      },
-      {
-        "text": "Me desculpa. Se quiser conversar depois, estou aqui.",
-        "next": "b4c0",
-        "trust": 1
-      }
-    ]
+    "next": "b4a0"
   },
   {
     "id": "b4a0",
@@ -682,7 +528,7 @@
     "chapter": "Quarta-feira · Chegou tarde de novo",
     "background": "casa",
     "speaker": "THÉO",
-    "text": "Eu sei. Ou estou começando a entender.",
+    "text": "Você tem razão. Eu falhei hoje e devia ter avisado.",
     "next": "b4a2",
     "expression": "triste"
   },
@@ -705,71 +551,11 @@
     "expression": "triste"
   },
   {
-    "id": "b4b0",
-    "chapter": "Quarta-feira · Chegou tarde de novo",
-    "background": "casa",
-    "speaker": "LÉO",
-    "text": "Eu sei que você estava trabalhando.",
-    "next": "b4b1"
-  },
-  {
-    "id": "b4b1",
-    "chapter": "Quarta-feira · Chegou tarde de novo",
-    "background": "casa",
-    "speaker": "THÉO",
-    "text": "Então por que parece que nada do que eu faço importa?",
-    "next": "b4b2"
-  },
-  {
-    "id": "b4b2",
-    "chapter": "Quarta-feira · Chegou tarde de novo",
-    "background": "casa",
-    "speaker": "LÉO",
-    "text": "Porque eu não pedi uma explicação. Eu só precisava saber se você vinha.",
-    "next": "s7_0",
-    "expression": "triste"
-  },
-  {
-    "id": "b4c0",
-    "chapter": "Quarta-feira · Chegou tarde de novo",
-    "background": "casa",
-    "speaker": "LÉO",
-    "text": "Eu não quero conversar agora.",
-    "next": "b4c1",
-    "expression": "triste"
-  },
-  {
-    "id": "b4c1",
-    "chapter": "Quarta-feira · Chegou tarde de novo",
-    "background": "casa",
-    "speaker": "THÉO",
-    "text": "Tudo bem.",
-    "next": "b4c2"
-  },
-  {
-    "id": "b4c2",
-    "chapter": "Quarta-feira · Chegou tarde de novo",
-    "background": "casa",
-    "speaker": "LÉO",
-    "text": "Eu fiquei esperando, pai. Podia ter ido de outro jeito antes.",
-    "next": "b4c3",
-    "expression": "triste"
-  },
-  {
-    "id": "b4c3",
-    "chapter": "Quarta-feira · Chegou tarde de novo",
-    "background": "casa",
-    "speaker": "THÉO",
-    "text": "Você tem razão.",
-    "next": "s7_0",
-    "expression": "triste"
-  },
-  {
     "id": "s7_0",
     "chapter": "Quinta-feira · Madrugada",
     "background": "garagem",
     "speaker": "NARRAÇÃO",
-    "text": "Théo recolhe o prato vazio. O outro continua intacto: Léo havia posto a mesa para os dois.",
+    "text": "Mais tarde, Théo recolhe os pratos da mesa. Léo já foi para o quarto.",
     "next": "s7_1"
   },
   {
@@ -794,7 +580,7 @@
     "chapter": "Quinta-feira · Madrugada",
     "background": "garagem",
     "speaker": "THÉO · PENSAMENTO",
-    "text": "Falta um dia. Eu nem consegui terminar a parte mais importante.",
+    "text": "Faltam poucos dias para o aniversário. Eu nem consegui terminar a parte mais importante.",
     "next": "s7_4"
   },
   {
@@ -846,56 +632,16 @@
     "text": "Como responder?",
     "choices": [
       {
-        "text": "Contar sobre o presente de aniversário.",
-        "next": "b5a0",
-        "trust": 1
-      },
-      {
-        "text": "Dizer que é um trabalho antigo.",
-        "next": "b5b0",
-        "trust": 0
-      },
-      {
-        "text": "Contar a verdade e pedir a opinião de Léo.",
+        "text": "Contar a verdade e perguntar o que Léo pensa.",
         "next": "b5c0",
         "trust": 1
+      },
+      {
+        "text": "Esconder que o carro é um presente.",
+        "next": "b5b0",
+        "trust": 0
       }
     ]
-  },
-  {
-    "id": "b5a0",
-    "chapter": "Quinta-feira · Madrugada",
-    "background": "garagem",
-    "speaker": "THÉO",
-    "text": "Eu queria fazer uma surpresa. Estava tentando deixar ele pronto pro seu aniversário.",
-    "next": "b5a1"
-  },
-  {
-    "id": "b5a1",
-    "chapter": "Quinta-feira · Madrugada",
-    "background": "garagem",
-    "speaker": "LÉO",
-    "text": "Pra mim?",
-    "next": "b5a2",
-    "expression": "surpreso"
-  },
-  {
-    "id": "b5a2",
-    "chapter": "Quinta-feira · Madrugada",
-    "background": "garagem",
-    "speaker": "THÉO",
-    "text": "É. Mas quebrei uma peça e agora não sei se vai ficar pronto.",
-    "next": "b5a3",
-    "expression": "triste"
-  },
-  {
-    "id": "b5a3",
-    "chapter": "Quinta-feira · Madrugada",
-    "background": "garagem",
-    "speaker": "LÉO",
-    "text": "Você estava aqui todas essas noites por causa disso? Eu não sabia.",
-    "next": "s8_0",
-    "expression": "surpreso"
   },
   {
     "id": "b5b0",
@@ -959,7 +705,7 @@
     "chapter": "Sexta-feira · O aniversário",
     "background": "garagem",
     "speaker": "THÉO · PENSAMENTO",
-    "text": "Passei a semana tentando fazer uma surpresa. E quase não parei para ouvir o Léo.",
+    "text": "Passei a semana tentando fazer uma surpresa. Nem sempre parei para ouvir o Léo.",
     "next": "s8_2"
   },
   {
@@ -968,31 +714,7 @@
     "background": "garagem",
     "speaker": "THÉO · PENSAMENTO",
     "text": "Não ficou como eu queria. Talvez não fique por muito tempo.",
-    "next": "c6"
-  },
-  {
-    "id": "c6",
-    "chapter": "Sexta-feira · O aniversário",
-    "background": "garagem",
-    "speaker": "ESCOLHA",
-    "text": "O que fazer?",
-    "choices": [
-      {
-        "text": "Terminar o possível e mostrar o carro como está.",
-        "next": "b6a0",
-        "trust": 1
-      },
-      {
-        "text": "Cobrir o carro e esperar até ficar perfeito.",
-        "next": "b6b0",
-        "trust": -1
-      },
-      {
-        "text": "Pedir ajuda e decidir os próximos passos com Léo.",
-        "next": "b6c0",
-        "trust": 1
-      }
-    ]
+    "next": "b6a0"
   },
   {
     "id": "b6a0",
@@ -1007,47 +729,7 @@
     "chapter": "Sexta-feira · O aniversário",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Léo? Quando você puder, queria te mostrar uma coisa.",
-    "next": "s9_0"
-  },
-  {
-    "id": "b6b0",
-    "chapter": "Sexta-feira · O aniversário",
-    "background": "garagem",
-    "speaker": "NARRAÇÃO",
-    "text": "Théo começa a cobrir o carro, mas para antes de terminar.",
-    "next": "b6b1"
-  },
-  {
-    "id": "b6b1",
-    "chapter": "Sexta-feira · O aniversário",
-    "background": "garagem",
-    "speaker": "THÉO · PENSAMENTO",
-    "text": "Se eu esconder de novo, ele vai continuar exatamente onde estava.",
-    "next": "b6b2"
-  },
-  {
-    "id": "b6b2",
-    "chapter": "Sexta-feira · O aniversário",
-    "background": "garagem",
-    "speaker": "THÉO",
-    "text": "Léo? Quando você puder, queria te mostrar uma coisa.",
-    "next": "s9_0"
-  },
-  {
-    "id": "b6c0",
-    "chapter": "Sexta-feira · O aniversário",
-    "background": "garagem",
-    "speaker": "THÉO",
-    "text": "Léo? Queria te mostrar o que consegui fazer e ouvir o que você acha.",
-    "next": "b6c1"
-  },
-  {
-    "id": "b6c1",
-    "chapter": "Sexta-feira · O aniversário",
-    "background": "garagem",
-    "speaker": "LÉO",
-    "text": "Tá. Já vou.",
+    "text": "Léo? Quando você puder, queria conversar sobre o carro.",
     "next": "s9_0"
   },
   {
@@ -1072,7 +754,7 @@
     "chapter": "Sexta-feira · O que ainda é possível",
     "background": "garagem",
     "speaker": "THÉO",
-    "text": "Eu queria ter terminado antes de te mostrar. Queria te dar alguma coisa especial.",
+    "text": "Eu queria ter deixado o carro pronto pro seu aniversário. Mas não consegui.",
     "next": "s9_3"
   },
   {
@@ -1109,7 +791,7 @@
     "speaker": "NARRAÇÃO",
     "text": "Léo passa a mão pela lataria. A luz da manhã entra pela porta aberta.",
     "conditional": {
-      "threshold": 3,
+      "threshold": 2,
       "high": "good0",
       "low": "distant0"
     }
@@ -1272,7 +954,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "LÉO",
-    "text": "Eu não sabia que você estava fazendo isso.",
+    "text": "Eu ainda estou tentando entender tudo isso.",
     "next": "distant1",
     "expression": "surpreso"
   },
@@ -1374,7 +1056,7 @@
     "chapter": "Final · A porta entreaberta",
     "background": "garagem",
     "speaker": "LÉO · MENSAGEM",
-    "text": "Minha apresentação do campeonato é amanhã, às dez.",
+    "text": "Amanhã tenho treino às dez. Queria te avisar.",
     "next": "distant13"
   },
   {
@@ -1400,5 +1082,47 @@
     "speaker": "FIM",
     "text": "Recomeçar também pode significar aceitar que o outro ainda precisa de tempo.",
     "next": null
+  },
+  {
+    "id": "b2b3",
+    "chapter": "Terça-feira · A oficina",
+    "background": "oficina",
+    "speaker": "NARRAÇÃO",
+    "text": "Théo compra a peça. Na manhã seguinte, o prazo da inscrição termina sem que ele consiga o dinheiro.",
+    "next": "b2b4"
+  },
+  {
+    "id": "b2b4",
+    "chapter": "Terça-feira · A oficina",
+    "background": "oficina",
+    "speaker": "LÉO · MENSAGEM",
+    "text": "Não consegui fazer a inscrição. Eu precisava que você tivesse me falado antes.",
+    "next": "s4_0"
+  },
+  {
+    "id": "b3a4",
+    "chapter": "Quarta-feira · A oficina",
+    "background": "quadra",
+    "speaker": "NARRAÇÃO",
+    "text": "No caminho até a quadra, eles conversam pouco. Ao descer do carro, Léo espera o pai olhar para ele.",
+    "next": "b3a5"
+  },
+  {
+    "id": "b3a5",
+    "chapter": "Quarta-feira · A oficina",
+    "background": "quadra",
+    "speaker": "LÉO",
+    "text": "Obrigado por ter vindo, pai.",
+    "next": "b3a6",
+    "expression": "sorriso"
+  },
+  {
+    "id": "b3a6",
+    "chapter": "Quarta-feira · A oficina",
+    "background": "quadra",
+    "speaker": "THÉO",
+    "text": "Boa sorte no treino.",
+    "next": "s7_0",
+    "expression": "sorriso"
   }
 ]
