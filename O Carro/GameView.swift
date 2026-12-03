@@ -125,21 +125,11 @@ struct GameView: View {
         let titleSize = min(max(geometry.size.width * 0.038, 30), 54)
         return HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("UMA HISTÓRIA SOBRE RECOMEÇOS")
-                    .font(.system(size: 11, weight: .bold, design: .rounded))
-                    .tracking(2).foregroundStyle(Color(red: 0.91, green: 0.66, blue: 0.42))
-                    .fixedSize(horizontal: false, vertical: true)
-                Rectangle().fill(Color(red: 0.91, green: 0.66, blue: 0.42))
-                    .frame(width: 42, height: 2).padding(.top, 16).padding(.bottom, 20)
                 Text("O CARRO QUE\nFALTAVA\nTERMINAR")
                     .font(.system(size: titleSize, weight: .bold, design: .serif))
                     .tracking(-0.5).lineSpacing(2)
                     .foregroundStyle(paper).fixedSize(horizontal: false, vertical: true)
                     .minimumScaleFactor(0.75)
-                Text("Algumas coisas levam tempo\npara serem consertadas.")
-                    .font(.system(size: 16, weight: .regular, design: .serif))
-                    .italic().lineSpacing(4).foregroundStyle(paper.opacity(0.78))
-                    .padding(.top, 18).fixedSize(horizontal: false, vertical: true)
                 Button { game.started = true } label: {
                     HStack(spacing: 16) {
                         Text("Começar a história")
