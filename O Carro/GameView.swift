@@ -188,7 +188,10 @@ struct GameView: View {
                         HStack(alignment: .top) { Text(choice.text).multilineTextAlignment(.leading); Spacer(minLength: 8); Image(systemName: "arrow.right") }
                             .font(.system(size: 16, weight: .medium)).foregroundStyle(ink).padding(12).frame(maxWidth: .infinity, alignment: .leading)
                             .background(Color.white.opacity(0.55), in: RoundedRectangle(cornerRadius: 9))
-                    }.buttonStyle(.plain)
+                    }
+                    .buttonStyle(.plain)
+                    .frame(maxWidth: 600, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } else if node.speaker == "FIM" {
                 Button("Jogar novamente") { game.restart() }.font(.subheadline.weight(.bold)).foregroundStyle(accent)
