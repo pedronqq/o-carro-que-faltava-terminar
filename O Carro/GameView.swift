@@ -103,8 +103,10 @@ struct GameView: View {
                         }.padding(.bottom, 24)
                     }
                 }
-            }.frame(maxWidth: .infinity, maxHeight: .infinity).ignoresSafeArea(edges: .bottom)
+            }.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .ignoresSafeArea()
+        .statusBarHidden(true)
         .preferredColorScheme(.dark)
         .confirmationDialog("Recomeçar a história?", isPresented: $game.confirmRestart, titleVisibility: .visible) {
             Button("Recomeçar", role: .destructive) { game.restart() }
