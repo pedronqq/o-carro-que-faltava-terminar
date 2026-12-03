@@ -112,7 +112,7 @@ struct GameView: View {
         } message: { Text("Suas escolhas desta partida serão apagadas.") }
     }
     @ViewBuilder private func background(geometry: GeometryProxy) -> some View {
-        let asset = game.started ? (game.node?.background ?? "garagem") : "menu"
+        let asset = game.started ? (game.node?.background ?? "garagem") : "garagem"
         if let uiImage = UIImage(named: asset) {
             Image(uiImage: uiImage).resizable().scaledToFill().frame(width: geometry.size.width, height: geometry.size.height).clipped()
                 .overlay(Color.black.opacity(game.started ? 0.25 : 0.06))
@@ -153,8 +153,11 @@ struct GameView: View {
                 .buttonStyle(.plain).padding(.top, 26)
             }
             .padding(.leading, max(30, geometry.size.width * 0.045))
-            .padding(.trailing, 12)
+            .padding(.trailing, 20)
+            .padding(.vertical, 28)
             .frame(width: panelWidth, alignment: .leading)
+            .background(ink.opacity(0.90), in: RoundedRectangle(cornerRadius: 14))
+            .padding(.leading, 16)
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
